@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="A small, sweet anniversary page made with love." />
+  <title>Happy Anniversary Sayangg 💕</title>
+
+  <!-- Use Poppins with Comic Sans as a playful fallback -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-top: #ffd6e8;
+      --bg-bottom: #ff9aa2;
+      --accent: #b30047;
+      --button-bg: #ff4d88;
+      --button-bg-hover: #ff1f6b;
+      --glass: rgba(255,255,255,0.78);
+      --shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    /* Basic reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body {
+      margin: 0;
+      font-family: "Poppins", "Comic Sans MS", cursive;
+      background: linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+      color: var(--accent);
+      text-align: center;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus{
+      left: 10px;
+      top: 10px;
+      width: auto;
+      height: auto;
+      padding: 8px 12px;
+      background: white;
+      color: var(--accent);
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      animation: fadeIn 1.2s ease;
+    }
+    .page.active { display:flex; }
+
+    main { display: block; }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      margin: 0 0 12px;
+    }
+    p {
+      font-size: clamp(1rem, 2.6vw, 1.05rem);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    .box {
+      background: var(--glass);
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      max-width: 720px;
+      width: 100%;
+    }
+
+    button {
+      background: var(--button-bg);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 18px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    button:hover{ background: var(--button-bg-hover); transform: scale(1.04); }
+    button:focus{ outline: 3px solid rgba(255,77,136,0.28); outline-offset: 3px; }
+
+    ul { text-align:left; padding-left: 1.25rem; margin: 0; }
+
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap:wrap;
+    }
+
+    /* Floating hearts: non-interactive and aria-hidden */
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.9;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) scale(1); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.25); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .heart { animation: none; display: none; }
+      .page { animation: none; }
+      button { transition: none; }
+    }
+
+    /* Mobile spacing */
+    @media (max-width:420px){
+      .box { padding: 18px; border-radius: 14px; }
+      button { width: 100%; }
+    }
+
+    /* Hide native audio controls visually when not needed */
+    audio[hidden]{display:none}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#page1">Skip to content</a>
+
+  <main aria-live="polite">
+    <!-- Background Music controls (user can play/pause) -->
+    <section aria-hidden="false" class="box" style="display:none;" id="audio-controls-wrapper">
+      <audio id="bg-music" loop preload="auto" aria-label="Background anniversary music">
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+      <div class="controls">
+        <button id="play-pause" type="button" aria-pressed="false">Play music ▶</button>
+        <button id="mute-toggle" type="button" aria-pressed="false">Mute 🔇</button>
+      </div>
+    </section>
+
+    <!-- Page 1: Welcome -->
+    <section class="page active" id="page1" aria-labelledby="page1-title" role="region">
+      <div class="box">
+        <h1 id="page1-title">💖 Happy Anniversary 💖</h1>
+        <p>
+          To my sayangg, kokkaaa, hubbyyy, babyyy, naaaa
+          <br><br>
+          12th March 💕
+          <br><br>
+          I made this just for you… please click below 🥺💗
+        </p>
+        <button type="button" onclick="nextPage(2)" aria-controls="page2">Click Me 💌</button>
+      </div>
+    </section>
+
+    <!-- Page 2: Love Letter -->
+    <section class="page" id="page2" aria-labelledby="page2-title" role="region" hidden>
+      <div class="box">
+        <h1 id="page2-title">💌 A Little Love Letter</h1>
+        <p>
+          Hi sayangg…
+          <br><br>
+          I get shy saying this out loud, so I’m letting this little website speak for me 🥹
+          Thank you for loving me gently, loudly, playfully, and even on days when I’m annoying.
+          <br><br>
+          Being with you feels safe, warm, and happy in a way I never knew before.
+          I’m so grateful you’re mine 💕
+        </p>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+          <button type="button" onclick="nextPage(3)" aria-controls="page3">Next 🌸</button>
+          <button type="button" onclick="openMusicControls()" id="open-music-button">Toggle Music</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Reasons -->
+    <section class="page" id="page3" aria-labelledby="page3-title" role="region" hidden>
+      <div class="box">
+        <h1 id="page3-title">🌷 Why I Love You</h1>
+        <ul>
+          <li>You make me laugh even when I’m sad</li>
+          <li>You’re patient with my moods 😌</li>
+          <li>You care in ways you don’t even realize</li>
+          <li>You feel like home</li>
+          <li>You’re my favorite person, always</li>
+        </ul>
+        <button type="button" onclick="nextPage(4)" aria-controls="page4">Inside Jokes 🤭</button>
+      </div>
+    </section>
+
+    <!-- Page 4: Inside Jokes -->
+    <section class="page" id="page4" aria-labelledby="page4-title" role="region" hidden>
+      <div class="box">
+        <h1 id="page4-title">🤭 Just Us Things</h1>
+        <p>
+          The way you say my name
+          <br>
+          The random sounds we make
+          <br>
+          Our silly nicknames
+          <br>
+          The jokes nobody else would get
+          <br><br>
+          And somehow… they’re my favorite memories 💞
+        </p>
+        <button type="button" onclick="nextPage(5)" aria-controls="page5">Final 💗</button>
+      </div>
+    </section>
+
+    <!-- Page 5: Final Message -->
+    <section class="page" id="page5" aria-labelledby="page5-title" role="region" hidden>
+      <div class="box">
+        <h1 id="page5-title">💖 Always You</h1>
+        <p>
+          Happy Anniversary, my love.
+          <br><br>
+          I choose you.
+          On easy days.
+          On hard days.
+          On all days.
+          <br><br>
+          Thank you for being mine 🥹💕
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Page navigation: show/hide sections and focus the heading for screen-reader friendliness
+    function nextPage(num){
+      document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+        p.hidden = true;
+        p.setAttribute('aria-hidden','true');
+      });
+      const target = document.getElementById('page' + num);
+      if(target){
+        target.classList.add('active');
+        target.hidden = false;
+        target.removeAttribute('aria-hidden');
+        // focus first heading for screen reader
+        const h = target.querySelector('h1, h2, h3');
+        if(h){
+          h.setAttribute('tabindex','-1');
+          h.focus({preventScroll:true});
+          // remove tabindex after focus to keep DOM clean
+          setTimeout(()=>h.removeAttribute('tabindex'),1000);
+        }
+      }
+    }
+
+    // Music controls: allow user to play/pause and mute; do not force autoplay
+    const audio = document.getElementById('bg-music');
+    const playBtn = document.getElementById('play-pause');
+    const muteBtn = document.getElementById('mute-toggle');
+    const audioWrapper = document.getElementById('audio-controls-wrapper');
+    const openMusicButton = document.getElementById('open-music-button');
+
+    function openMusicControls(){
+      if(!audioWrapper) return;
+      audioWrapper.style.display = audioWrapper.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // If browser allows autoplay, these will work; otherwise user can press play
+    if(playBtn && audio){
+      playBtn.addEventListener('click', ()=>{
+        if(audio.paused){
+          audio.play().catch(()=>{/* autoplay blocked; user must interact */});
+          playBtn.textContent = 'Pause ⏸';
+          playBtn.setAttribute('aria-pressed','true');
+        } else {
+          audio.pause();
+          playBtn.textContent = 'Play music ▶';
+          playBtn.setAttribute('aria-pressed','false');
+        }
+      });
+    }
+
+    if(muteBtn && audio){
+      muteBtn.addEventListener('click', ()=>{
+        audio.muted = !audio.muted;
+        muteBtn.setAttribute('aria-pressed', String(audio.muted));
+        muteBtn.textContent = audio.muted ? 'Unmute 🔈' : 'Mute 🔇';
+      });
+    }
+
+    // Floating hearts generator (non-interactive for accessibility)
+    const emojis = ['💖','💗','💕','🌸','✨','⭐'];
+    const heartInterval = 500; // ms
+    const heartLifetime = 7000; // ms
+
+    // Create hearts only if user hasn't requested reduced motion
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduceMotion){
+      setInterval(()=>{
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        heart.style.left = Math.random() * 92 + 'vw';
+        heart.style.fontSize = (14 + Math.random()*28) + 'px';
+        heart.style.animationDuration = (4 + Math.random()*4) + 's';
+        heart.setAttribute('aria-hidden','true');
+        document.body.appendChild(heart);
+        setTimeout(()=> {
+          heart.remove();
+        }, heartLifetime);
+      }, heartInterval);
+    }
+
+    // On first interaction, unveil audio controls (optional)
+    function showAudioOnInteraction(){
+      if(audioWrapper && audioWrapper.style.display === 'none'){
+        audioWrapper.style.display = 'block';
+      }
+      window.removeEventListener('pointerdown', showAudioOnInteraction);
+      window.removeEventListener('keydown', showAudioOnInteraction);
+    }
+    window.addEventListener('pointerdown', showAudioOnInteraction);
+    window.addEventListener('keydown', showAudioOnInteraction);
+
+    // Helpful: if the page was loaded and audio is allowed to autoplay, try to play quietly
+    (async function tryAutoplay(){
+      try{
+        // attempt to play muted to warm-up audio hardware (silent autoplay)
+        if(audio && audio.paused){
+          audio.muted = true;
+          await audio.play();
+          audio.pause();
+          audio.muted = false;
+        }
+      }catch(e){
+        // ignore failures (common due to browser autoplay policies)
+      }
+    })();
+  </script>
+</body>
+</html>
